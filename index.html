@@ -233,16 +233,7 @@ async function enviar() {
     await fetch(SHEETS_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(respostas) });
   } catch(e) { console.log('Sheets erro:', e); }
 
-  var carroEsp = respostas.carro_especifico ? '\n\xf0\x9f\x9a\x98 Modelo espec\xedfico: ' + respostas.carro_especifico : '';
-  var msgTexto = 'Ol\xe1! Vim pelo formul\xe1rio da iCom Motors e gostaria de falar com um consultor.\n\n'
-    + '\xf0\x9f\x91\xa4 Nome: ' + respostas.nome + '\n'
-    + '\xf0\x9f\x93\xb1 WhatsApp: ' + respostas.whatsapp + '\n'
-    + '\xf0\x9f\x9a\x97 Prefer\xeancia: ' + respostas.preferencia + '\n'
-    + '\xf0\x9f\x94\x8d Modelo: ' + respostas.modelo + '\n'
-    + '\xf0\x9f\x92\xb3 Pagamento: ' + respostas.pagamento
-    + carroEsp;
-
-  document.getElementById('btn-wpp-final').href = 'https://wa.me/' + WPP_NUMBER + '?text=' + encodeURIComponent(
+  var wppLink = 'https://wa.me/' + WPP_NUMBER + '?text=' + encodeURIComponent(
     'Ola! Vim pelo formulario da iCom Motors e gostaria de falar com um consultor.\n\n'
     + 'Nome: ' + respostas.nome + '\n'
     + 'WhatsApp: ' + respostas.whatsapp + '\n'
@@ -252,13 +243,18 @@ async function enviar() {
     + (respostas.carro_especifico ? '\nModelo especifico: ' + respostas.carro_especifico : '')
   );
 
+  document.getElementById('btn-wpp-final').href = wppLink;
+
   document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
   document.querySelector('.steps').style.display = 'none';
-  document.querySelector('.eyebrow').style.display = 'none';
   document.querySelector('h1').style.display = 'none';
   document.querySelector('.sub').style.display = 'none';
-  document.querySelector('.divider').style.display = 'none';
   document.getElementById('success-screen').style.display = 'block';
+
+  // Abre WhatsApp automaticamente após 1 segundo
+  setTimeout(function() {
+    window.open(wppLink, '_blank');
+  }, 1000);
 }
 </script>
 </body>
